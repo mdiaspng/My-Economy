@@ -27,7 +27,8 @@ body{font-family: 'Poppins', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe U
 .balance::-webkit-outer-spin-button,
 .balance::-webkit-inner-spin-button {-webkit-appearance: none;}
 
-.form-area{display:flex;flex-direction:column;gap:8px}
+.form-area-expense{display:flex;flex-direction:column;gap:8px;margin-bottom: 10px}
+.form-area-income{display:flex;flex-direction:column;gap:8px}
 .form-inline{display:flex;gap:8px}
 .form-inline .input{flex:2;padding:10px;border-radius:8px;border:1px solid #e6e9ef}
 .form-inline .value{width:130px;padding:10px;border-radius:8px;border:1px solid #e6e9ef}

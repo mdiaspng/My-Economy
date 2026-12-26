@@ -1,8 +1,10 @@
 let totalValue = document.querySelector('.balance')
 const totalEdit = document.getElementById('editValue')
 const addExpense = document.getElementById('addExpense')
+const addIncome = document.getElementById('addIncome')
 let input = document.querySelector('.input')
-let expenseValue = document.querySelector('.value')
+let expenseValue = document.querySelector('#expenseValue')
+let incomeValue = document.querySelector('#incomeValue')
 let calculate = 0
 let typeSave
 let valueSave = [0, 0, 0, 0, 0, 0, 0]
@@ -12,25 +14,32 @@ let expenses = document.getElementById('expenselist')
 const buttonClose = document.getElementById('close')
 
 verifyDataUser()
-totalChange()
+totalMinus()
+totalPlus()
 openDash()
 closeDash()
 
 totalEdit.onclick = () => {
-    totalValue.focus()
-    totalValue.disabled = false;
+    if(totalValue.disabled) {
+        totalValue.focus()
+        totalValue.disabled = false
+        totalEdit.textContent = "OK"
+    } else {
+        totalValue.disabled = true
+        totalEdit.textContent = "Editar"
+    }
 }
 
 totalValue.addEventListener("keypress", function(event) {
     if(event.key === "Enter") {
         totalValue.blur()
         totalValue.disabled = true
-        totalChange()
+        totalMinus()
     }
   }
 )
 
-function totalChange() {
+function totalMinus() {
     addExpense.addEventListener('click', () => {
        if (input.value !== "") {
         typeSave = input.value
@@ -42,6 +51,17 @@ function totalChange() {
         expenseValue.value = ''
        }
        })
+}
+
+function totalPlus() {
+    addIncome.addEventListener('click', () => {
+      if (incomeValue.value !== "") {
+        calculate = parseFloat(totalValue.value) + parseFloat(incomeValue.value)
+        totalValue.value = Number(calculate.toFixed(2))
+        saveDataUser()
+        incomeValue.value = ''
+      }
+    })
 }
 
 function openDash() {

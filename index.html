@@ -25,11 +25,11 @@
                     </div>
                 </section>
 
-                <section class="form-area">
+                <section class="form-area-expense">
                     <form class="form-inline" onsubmit="return false;">
-                        <input class="input" list="expenseoptions" placeholder="Categoria (ex: Mercado)" aria-label="Categoria">
-                        <input class="value" type="number" placeholder="Valor" aria-label="Valor">
-                        <button id="addExpense" class="primary">Adicionar</button>
+                        <input id="input" class="input" list="expenseoptions" placeholder="Categoria (ex: Mercado)" aria-label="Categoria">
+                        <input id="expenseValue" class="value" type="number" placeholder="Valor" aria-label="Valor">
+                        <button id="addExpense" class="primary">Adicionar Gasto</button>
                     </form>
                     <datalist id="expenseoptions">
                         <option>Contas</option>
@@ -42,7 +42,11 @@
                     </datalist>
                 </section>
 
-                <section class="actions-area">
+                <section class="form-area-income">
+                    <form class="form-inline" onsubmit="return false;">
+                        <input id="incomeValue" class="value" placeholder="Valor" type="text">
+                        <button id="addIncome" class="primary">Adicionar Entrada</button>
+                    </form>
                     <button id="dashview" class="secondary">Ver Dashboard</button>
                 </section>
 
